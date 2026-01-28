@@ -1,0 +1,61 @@
+class Mascota:
+    """Clase base Mascota"""
+
+    def __init__(self, tipo: str, color: str) -> None:
+        self.tipo = tipo
+        self.color = color
+        print(f"-> Mi mascota es un {self.tipo} color {self.color}")
+
+    def get_tipo(self) -> str:
+        return self.tipo
+
+    def get_color(self) -> str:
+        return self.color
+
+    def move(self) -> None:
+        print("La mascota realiza un sonido")
+
+
+class Mamiferos(Mascota):
+    """Subclase Mamíferos"""
+
+    def __init__(self, tipo: str, color: str, estatura: float) -> None:
+        super().__init__(tipo, color)
+        self.estatura = estatura
+
+    def move(self) -> None:
+        print(f"[Mamífero] El {self.tipo} es {self.color} y mide {self.estatura} m")
+
+
+class Aves(Mascota):
+    """Subclase Aves"""
+
+    def __init__(self, tipo: str, color: str, tamaño_pico: float) -> None:
+        super().__init__(tipo, color)
+        self.tamaño_pico = tamaño_pico
+
+    def move(self) -> None:
+        print(f"[Ave] El {self.tipo} es {self.color} y su pico mide {self.tamaño_pico} cm")
+
+
+class Acuaticos(Mascota):
+    """Subclase Acuáticos"""
+
+    def __init__(self, tipo: str, color: str, aletas: int) -> None:
+        super().__init__(tipo, color)
+        self.aletas = aletas
+
+    def move(self) -> None:
+        print(f"[Acuático] El {self.tipo} es {self.color} y tiene {self.aletas} aletas")
+
+
+# --- PROGRAMA PRINCIPAL ---
+print("\n--- CREANDO MASCOTAS ---")
+m1_mamifero = Mamiferos("Perro", "Negro", 0.6)
+m2_ave = Aves("Loro", "Verde", 8)
+m3_acuatico = Acuaticos("Pez", "Rojo", 4)
+
+print("\n--- DEMOSTRANDO POLIMORFISMO ---")
+mascotas = [m1_mamifero, m2_ave, m3_acuatico]
+for m in mascotas:
+    m.move()
